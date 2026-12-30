@@ -1,0 +1,127 @@
+{
+  "seed": 42,
+  "best_model_name": "knn",
+  "model_bundle_path": "models/htru2_models.npz",
+  "split_info": {
+    "train": {
+      "split": "train",
+      "n_samples": 12528,
+      "n_neg": 11381,
+      "n_pos": 1147,
+      "pos_rate_pct": 9.16
+    },
+    "validation": {
+      "split": "validation",
+      "n_samples": 2685,
+      "n_neg": 2439,
+      "n_pos": 246,
+      "pos_rate_pct": 9.16
+    },
+    "test": {
+      "split": "test",
+      "n_samples": 2685,
+      "n_neg": 2439,
+      "n_pos": 246,
+      "pos_rate_pct": 9.16
+    }
+  },
+  "dummy_val_metrics": {
+    "accuracy": 0.9083798882681564,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "macro_f1": 0.47599531615925056,
+    "f1_neg": 0.9519906323185011,
+    "tp": 0,
+    "fp": 0,
+    "fn": 246,
+    "tn": 2439
+  },
+  "locked_configs": {
+    "knn": {
+      "distance": "manhattan",
+      "k": 5
+    },
+    "linear_default": {
+      "activation": "step",
+      "learning_rate": 0.001,
+      "epochs": 50,
+      "threshold": 0.5
+    },
+    "sigmoid_tuned": {
+      "activation": "sigmoid",
+      "learning_rate": 0.1,
+      "epochs": 50,
+      "threshold": 0.5,
+      "val_f1_at_default_050": 0.8540305010893247,
+      "val_f1_at_tuned_thr": 0.8540305010893247
+    }
+  },
+  "error_analysis_linear_model": "step (default thr=0.50)",
+  "test_results": [
+    {
+      "model": "Dummy (always 0)",
+      "config": "predict 0",
+      "pred_time_ms": 0.004333998731453903,
+      "accuracy": 0.9083798882681564,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "macro_f1": 0.47599531615925056,
+      "f1_neg": 0.9519906323185011,
+      "tp": 0,
+      "fp": 0,
+      "fn": 246,
+      "tn": 2439
+    },
+    {
+      "model": "KNN (K=5, manhattan)",
+      "config": "scaled, manhattan, K=5",
+      "pred_time_ms": 934.4084170006681,
+      "accuracy": 0.9813780260707635,
+      "precision": 0.9414414414414415,
+      "recall": 0.8495934959349594,
+      "f1": 0.8931623931623933,
+      "macro_f1": 0.9414812373808703,
+      "f1_neg": 0.9898000815993472,
+      "tp": 209,
+      "fp": 13,
+      "fn": 37,
+      "tn": 2426
+    },
+    {
+      "model": "Linear (step, default 0.50)",
+      "config": "step, lr=0.001, ep=50, thr=0.50",
+      "pred_time_ms": 0.015083998732734472,
+      "accuracy": 0.9750465549348231,
+      "precision": 0.8808510638297873,
+      "recall": 0.8414634146341463,
+      "f1": 0.8607068607068606,
+      "macro_f1": 0.9235013133560893,
+      "f1_neg": 0.986295766005318,
+      "tp": 207,
+      "fp": 28,
+      "fn": 39,
+      "tn": 2411
+    },
+    {
+      "model": "Sigmoid (tuned thr=0.50)",
+      "config": "sigmoid, lr=0.1, ep=50, thr=0.50",
+      "pred_time_ms": 0.03320799987704959,
+      "accuracy": 0.9769087523277468,
+      "precision": 0.896551724137931,
+      "recall": 0.8455284552845529,
+      "f1": 0.8702928870292886,
+      "macro_f1": 0.9288095669815291,
+      "f1_neg": 0.9873262469337695,
+      "tp": 208,
+      "fp": 24,
+      "fn": 38,
+      "tn": 2415
+    }
+  ],
+  "error_analysis_counts": {
+    "knn_saved_rows": 10,
+    "linear_saved_rows": 10
+  }
+}
